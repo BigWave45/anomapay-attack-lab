@@ -1,0 +1,1 @@
+{"name":"anomapay-attack-lab","private":true,"scripts":{"check":"node --check src/policy.js && node --check public/app.js && node --check server.js","start":"node server.js","test":"node --test"},"type":"module","version":"0.1.0"}
