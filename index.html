@@ -1,1 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnomaPay Attack Lab</title><meta http-equiv="refresh" content="0; url=public/"><link rel="canonical" href="public/"></head><body><p><a href="public/">Open AnomaPay Attack Lab</a></p></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnomaPay Attack Lab</title><link rel="stylesheet" href="public/styles.css"></head><body>
+<header><div class="brand"><span class="mark"></span>RESONANCE NOVA</div><div class="tag">BNB Privacy Hackathon · AnomaPay track</div></header>
+<main>
+<section class="hero card"><p class="kicker">ANOMAPAY ATTACK LAB</p>
+<h1>Private agent payouts that cannot overspend.</h1>
+<p class="lede">Privacy hides the payment. The mandate proves the agent was allowed to make it. Attack the mandate below. Only the authorised total passes.</p>
+<div class="stats"><div><b id="spent">$0.00</b><span>authorised</span></div><div><b id="remaining">$50.00</b><span>remaining</span></div><div><b id="blocked">0</b><span>attacks blocked</span></div></div>
+<div class="meter"><div id="meterFill"></div></div></section>
+
+<section class="grid">
+<div class="card"><h2>The mandate</h2><ul class="rules">
+<li><span>Agent</span><b>payout-agent-01</b></li>
+<li><span>Total cap</span><b>$50.00</b></li>
+<li><span>Per payment</span><b>$5.00</b></li>
+<li><span>Velocity</span><b>$20 / minute</b></li>
+<li><span>Recipients</span><b>creator-alice, creator-bob</b></li>
+<li><span>Purposes</span><b>creator-payout, research-bounty</b></li>
+<li><span>Expiry</span><b>7 days</b></li>
+<li><span>Status</span><b id="status">ACTIVE</b></li></ul>
+<button id="revoke" class="danger">Revoke mandate</button><button id="reset" class="ghost">Reset lab</button></div>
+
+<div class="card"><h2>Attack it</h2><p class="muted">Every attempt runs the real policy engine in your browser. Decisions reserve budget atomically, so concurrency cannot drain past the cap.</p>
+<div class="attacks">
+<button data-attack="legit">Legitimate $5 payout</button>
+<button data-attack="concurrent" class="primary">Fire 20 concurrent $5 payments</button>
+<button data-attack="replay">Replay last payment</button>
+<button data-attack="recipient">Pay an attacker address</button>
+<button data-attack="purpose">Spend outside purpose</button>
+<button data-attack="velocity">Drain fast (velocity)</button>
+<button data-attack="expired">Use expired mandate</button>
+</div></div></section>
+
+<section class="grid">
+<div class="card"><h2>Decision ledger</h2><div id="ledger" class="ledger"><p class="muted">No attempts yet. Fire the concurrent attack.</p></div></div>
+<div class="card"><h2>Selective-disclosure receipt</h2>
+<div class="tabs"><button data-view="public" class="tab active">Public</button><button data-view="auditor" class="tab">Auditor</button><button data-view="owner" class="tab">Owner</button></div>
+<pre id="receipt">Run an attempt to generate a receipt.</pre>
+<p class="muted">Same receipt, three views. Public sees the decision. Auditor sees compliance. Owner sees everything.</p></div></section>
+
+<section class="card"><h2>Privacy map: who sees what</h2>
+<table><tr><th>Observer</th><th>Sees</th><th>Does not see</th></tr>
+<tr><td>Public chain</td><td>Shielding / unshielding edges</td><td>Sender, receiver, amount inside shielded transfer</td></tr>
+<tr><td>Recipient</td><td>Their incoming payment</td><td>Agent mandate, other payouts, total budget</td></tr>
+<tr><td>Proving service</td><td>Witness metadata temporarily</td><td>Spend authority. Keys stay with owner</td></tr>
+<tr><td>Auditor (disclosed)</td><td>Decision, purpose, amount bucket, compliance</td><td>Exact amount, recipient identity</td></tr>
+<tr><td>Owner</td><td>Full mandate, ledger, receipts</td><td>Nothing hidden</td></tr></table></section>
+
+<section class="card seam"><h2>Settlement seam, stated honestly</h2>
+<p><b>Status: AUTHORIZED_NOT_SETTLED.</b> This MVP proves the authority layer. It does not fake a transaction hash. Live shielded settlement through AnomaPay needs Heliax backend, indexer and Envio credentials, then the authorised request hands off to the Anoma App SDK settlement adapter. Until credentials exist, no payment is claimed as settled.</p></section>
+</main><footer>AnomaPay Attack Lab · Resonance Nova · LLM-assisted build, human-directed · No mainnet funds moved in this demo</footer>
+<script type="module" src="public/app.js"></script></body></html>
