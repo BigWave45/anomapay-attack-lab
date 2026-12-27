@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {identityFromSeed,validatePayAddress,settlementStatus} from '../src/anoma.js';import {ReceiptSigner,verifyReceipt} from '../src/receipts.js';
+test('real SDK keyring Pay Address validates',()=>{const id=identityFromSeed(7);assert.equal(id.valid,true);assert.equal(id.payAddress.length,184);assert.deepEqual(validatePayAddress(id.payAddress).fields,['authorityPublicKey','discoveryPublicKey','encryptionPublicKey','nullifierKeyCommitment']);assert.equal(validatePayAddress('payaddr:alice').valid,false);});
+test('signed receipt verifies and tamper fails',()=>{const s=new ReceiptSigner();const r=s.sign({receiptId:'x',approved:true});assert.equal(verifyReceipt(r),true);assert.equal(verifyReceipt({...r,approved:false}),false);});
+test('settlement honestly gated',()=>assert.equal(settlementStatus().status,'AUTHORIZED_NOT_SETTLED'));

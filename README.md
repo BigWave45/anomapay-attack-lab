@@ -94,3 +94,13 @@ research informed the mandate design; this app is new work for the track.
 2. Request Heliax credentials for live settlement adapter.
 3. Add Anoma SDK keyring and Pay Address generation/validation.
 4. Record video pitch and draft X post for approval.
+
+## Stage 2 implemented
+
+- Real `@anomaorg/anoma-app-sdk@2.0.1` local keyring and Pay Address generation/validation in `src/anoma.js`.
+- Node backend in `server.js`: `/api/health`, `/api/validate-address`, `/api/authorize`, `/api/verify-receipt`, `/api/reset`, `/api/revoke`.
+- Ed25519 signed receipts in `src/receipts.js`; tampering fails verification.
+- GitHub Pages remains static fallback and labels backend absence. Run `npm start` for backend mode.
+- Settlement remains `AUTHORIZED_NOT_SETTLED`. No chain transaction, no fake hash.
+
+Credential route: Anoma docs say contact Heliax for backend/indexer/Envio credentials. HackQuest forum is a visible participant route, and BNB Hack Telegram is builder support. Request privately; never post secrets. Ask prize split, Nigeria payout eligibility, KYC, sandbox chain/tokens/limits, Permit2 and forwarder details. Terms not publicly confirmed in checked BNB page.

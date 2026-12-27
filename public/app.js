@@ -44,3 +44,5 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 $('revoke').addEventListener('click', () => { engine.revoke(); $('status').textContent = 'REVOKED'; render(); });
 $('reset').addEventListener('click', reset);
 reset();
+
+fetch('/api/health').then(r=>r.json()).then(d=>{$('backendStatus').textContent=JSON.stringify(d,null,2)}).catch(()=>{$('backendStatus').textContent='Static fallback: backend API not attached on this host. Policy demo only; no settlement.'});
